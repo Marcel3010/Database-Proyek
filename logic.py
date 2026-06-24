@@ -85,6 +85,10 @@ values(?, ?, ?, ?)""" # Masukkan kueri SQL yang benar di sini
         if res: return res[0][0]
         else: return None
 
+    def update_status_name(self, status_id, status_name):
+        sql = 'UPDATE status SET status_name = ? WHERE status_id = ?'
+        self.__executemany(sql,[(status_name, status_id)]) 
+
     def get_projects(self, user_id):
         sql = """SELECT * FROM projects 
 WHERE user_id = ?""" # Masukkan kueri SQL yang benar di sini
@@ -114,7 +118,7 @@ WHERE project_name=? AND user_id=?
 
 
     def update_projects(self, param, data):
-        sql = """UPDATE projects SET {param} = ? 
+        sql = f"""UPDATE projects SET {param} = ? 
 WHERE project_name = ? AND user_id = ?""" # Masukkan kueri SQL yang benar di sini
         self.__executemany(sql, [data]) 
 
